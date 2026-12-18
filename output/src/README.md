@@ -1,6 +1,6 @@
 # 1218 – motion text + SFX preview
 
-- `make_overlay.py <font.ttf> <outdir>`: renders the two-line Arabic text animation as transparent PNG frames (0–4.67s). Font used: Tajawal Black (Google Fonts, OFL).
+- `make_overlay.py <font.ttf> <outdir>`: renders the two-line Arabic text animation as transparent PNG frames (0–7.6s). Font used: Tajawal Black (Google Fonts, OFL).
 - `make_sfx.py`: synthesizes `sfx_boom.wav` (line 1, t=0.0s) and `sfx_whoosh.wav` (line 2, t=0.5s).
 - Render (full video, not committed: >100 MB):
 
