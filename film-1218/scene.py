@@ -14,7 +14,7 @@ typography layer, so no phrase is shown twice in the same language (rule 3).
 import re
 
 from engine import (BigText, Card, Chalk, Counter, DotField, Film, Ledger, OpenLedger, PaperDoc, PenMark,
-                    Route, Stamp, StringLine, XMarker, CREAM, RED, WHITE)
+                    Route, Stamp, StringLine, XMarker, CREAM, RED, WHITE, text_width)
 
 GOLD = (229, 169, 59)
 GOLD_D = (212, 155, 40)
@@ -46,15 +46,18 @@ def build_film(doc):
                 k += 1
         raise ValueError(f"{word!r} not in beat {i}: {seg[i]['vo']}")
 
+    res = doc.res()
+
     class FitCard(Card):
+        """Card whose title and lines are measured with the real fonts and shrunk to fit inside the card."""
         def __init__(self, x, y, w, h, t_in, title="", lines=(), title_size=None, body_size=None, **kw):
+            room = w * (1 - 0.08 - 0.07)                    # left pad 8%, right margin 7%
             ts = title_size or h * 0.16
-            ts = min(ts, w * 0.84 / max(1, len(title) * 0.66))
-            if lines:
-                bs = body_size or h * 0.085
-                bs = min(bs, w * 0.84 / max(1, max(len(l) for l in lines) * 0.56))
-            else:
-                bs = body_size
+            if title:
+                ts = min(ts, ts * room / max(1.0, text_width(res, title, ts, "label")))
+            bs = body_size or h * 0.085
+            for ln in lines:
+                bs = min(bs, bs * room / max(1.0, text_width(res, ln, bs, "labelm")))
             super().__init__(x, y, w, h, t_in, title=title, lines=lines, title_size=ts, body_size=bs, **kw)
 
     film = Film(dur, fps=30, look="wall")
@@ -139,15 +142,15 @@ def build_film(doc):
 
     # ================================================================ 3 TURN
     y = 37000
-    add(FitCard(0, y, 3000, 1700, T2(14), title="MARKETING AGENCY", lines=["OPENED ON DAY 90"], rgb=(241, 233, 216),
+    add(FitCard(0, y, 3000, 1700, S(14) + 0.2, title="MARKETING AGENCY", lines=["OPENED ON DAY 90"], rgb=(241, 233, 216),
              accent=GOLD_D, title_size=300, body_size=150))
     hero(14, 0, y, 1.0, rot=-0.5)
 
     yc = 40200
     t_lose1, t_lose2 = Wd(26, "عميل"), Wd(27, "عميل")
-    add(FitCard(-1400, yc, 2300, 1150, T2(15), title="CLIENT 01", lines=["SIGNED"], rgb=(236, 228, 210), accent=GOLD_D,
+    add(FitCard(-1400, yc, 2300, 1150, S(15) + 0.2, title="CLIENT 01", lines=["SIGNED"], rgb=(236, 228, 210), accent=GOLD_D,
              title_size=260, body_size=130, rot=-2, t_out=t_lose1 + 0.2))
-    add(FitCard(1400, yc + 150, 2300, 1150, T2(16), title="CLIENT 02", lines=["SIGNED"], rgb=(236, 228, 210), accent=GOLD_D,
+    add(FitCard(1400, yc + 150, 2300, 1150, S(16) + 0.2, title="CLIENT 02", lines=["SIGNED"], rgb=(236, 228, 210), accent=GOLD_D,
              title_size=260, body_size=130, rot=2, t_out=t_lose2 + 0.2))
     pts = [(-2600 + (k % 7) * 870 + ((k // 7) % 2) * 300, yc + 1300 + (k // 7) * 380) for k in range(21)]
     add(DotField(pts, S(17), T2(17) + 0.5, rgb=GOLD, r=70, t_out=T2(26)))
@@ -180,7 +183,7 @@ def build_film(doc):
     hero(27, 0, yc + 600, 0.55, rot=-0.4, strength=0.5)
 
     y = 56500
-    add(FitCard(0, y, 3000, 1600, T2(28), title="HIKMAT BANDER", lines=["A NEW ACCOUNT"], rgb=DARK, text_rgb=WHITE,
+    add(FitCard(0, y, 3000, 1600, S(28) + 0.2, title="HIKMAT BANDER", lines=["A NEW ACCOUNT"], rgb=DARK, text_rgb=WHITE,
              accent=GOLD, title_size=320, body_size=150))
     hero(28, 0, y, 1.0, rot=0.6)
     add(PenMark("underline", 0, y + 950, 2600, 40, t_in=T2(29), dur=0.5, width=28, rgb=GOLD))
@@ -200,7 +203,7 @@ def build_film(doc):
     t_cut = Wd(35, "أقطع")
     add(FitCard(-2000, yf, 2600, 1300, S(32) + 0.1, title="THE AGENCY", lines=["GROW IT FIRST"], rgb=(236, 228, 210),
              accent=GOLD_D, title_size=280, body_size=140, rot=-1.5, t_out=t_cut + 1.6))
-    add(FitCard(2000, yf, 2600, 1300, T2(33), title="HIKMAT BANDER", lines=["THEN THIS"], rgb=DARK, text_rgb=WHITE,
+    add(FitCard(2000, yf, 2600, 1300, S(33) + 0.2, title="HIKMAT BANDER", lines=["THEN THIS"], rgb=DARK, text_rgb=WHITE,
              accent=GOLD, title_size=280, body_size=140, rot=1.5))
     add(PenMark("ellipse", 2000, yf, 3200, 1900, t_in=T2(34) + 0.2, dur=0.6, width=30, rgb=GOLD))
     add(PenMark("strike", -2000, yf, 2900, 300, t_in=t_cut, dur=0.25, width=40, rgb=RED))
@@ -280,7 +283,7 @@ def build_film(doc):
     add(StringLine((-400, y), (400, y + 120), t_in=T2(56) + 0.2, dur=0.4, persist=True))
     hero(56, 0, y + 60, 0.7, rot=0.4)
     y = 114000
-    add(FitCard(0, y, 3200, 1500, T2(57) - 0.05, title="CLOTHING BRAND", lines=["DAY ONE"], rgb=DARK, text_rgb=WHITE,
+    add(FitCard(0, y, 3200, 1500, S(57) + 0.15, title="CLOTHING BRAND", lines=["DAY ONE"], rgb=DARK, text_rgb=WHITE,
              accent=GOLD, title_size=330, body_size=150))
     hero(57, 0, y, 0.95, rot=-0.6)
     for k, (dx, dy) in enumerate([(-2600, 2600), (-900, 3300), (900, 3300), (2600, 2600)]):
@@ -350,12 +353,12 @@ def build_film(doc):
     hero(77, 0, y, 0.95, rot=-0.4)
     add(DotField([(-3000 + (k * 997) % 6000, y + 1300 + (k * 431) % 1600) for k in range(56)], T2(78), T2(78) + 1.2, rgb=GOLD, r=48))
     film.cue("riser", T2(79) - 1.2, 0.45, dur=1.2)
-    hero(78, 0, y + 1500, 0.6, strength=0.35, until=T2(79) - 0.2)
+    hero(78, 0, y + 1500, 0.6, strength=0.35, until=T2(79) - 0.5)
 
     y = 169800
-    add(BigText("THE HEIST", 0, y + 500, 1250, T2(79) + 0.05, rgb=GOLD, hit=0.8))
+    add(BigText("THE HEIST", 0, y + 500, 950, T2(79) + 0.05, rgb=GOLD, hit=0.8))
     film.cue("boom", T2(79) + 0.05, 0.55)
-    hero(79, 0, y, 0.9, rot=0.3, strength=0.75, at=T2(79) + 0.2)
+    hero(79, 0, y, 0.9, rot=0.3, strength=0.75, at=T2(79) - 0.05)
     add(FitCard(0, y + 2200, 2700, 900, S(80) + 0.05, title="SHARE  ·  FOLLOW", rgb=(236, 228, 210), accent=GOLD_D, title_size=300))
     hero(80, 0, y + 2200, 1.0)
     hero(81, 0, y + 1000, 0.75, until=E(81) - 2.2, strength=0.4, drift=(0, 0, 1.0))

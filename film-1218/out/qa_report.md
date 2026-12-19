@@ -46,7 +46,11 @@ counters roll in from the start of the line. Card titles overflowed: titles now 
 of light now draws across. The tally beat showed the previous counter at the top: cluster moved. 73 automatic
 camera whooshes cut down to 39 quieter ones so they don't step on the 1218 hits.
 
-## Known minor issues left in this render
-- 34.8 s: "MARKETING AGENCY" still runs to the card's right edge.
-- About 211.5 s: "THE HEIST" is cropped for about 0.3 s while the camera whips in, then settles fully in frame.
-- The board is CPU-rendered with motion blur on fast moves, so whips look soft. That is the intended look.
+## Fixed in the second pass
+- Card titles are now measured with the real fonts and shrunk to fit ("MARKETING AGENCY" no longer touches the edge).
+- "THE HEIST" cut from size 1250 to 950 so it fits the 9:16 frame. The camera now lands just before the name is said, so it is never cropped.
+- Six cards (agency, client 01/02, the new account, "then this", clothing brand) now arrive at the start of their line
+  instead of waiting for the gold word, so the board is never empty for more than a beat.
+
+## Still deliberate
+- Beats 5 ("alone") and 43 (before "الإيمان") are near-darkness on purpose, and whips are motion-blurred.
