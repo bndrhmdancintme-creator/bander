@@ -1,0 +1,46 @@
+[
+ {
+  "sfx": "sub_boom",
+  "t": 0.0,
+  "on": "Line 1 entry",
+  "beat": "مهما كانت النصائح في هذا الفيديو",
+  "placed": 0.06
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 4.134,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "تطبقها",
+  "placed": 4.284,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "sub_boom",
+  "t": 7.597,
+  "on": "Line 1 entry",
+  "beat": "من لما انخرجت",
+  "placed": 7.657
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 9.018,
+  "on": "beat change",
+  "beat": "كنت أحتاج أحد",
+  "placed": "8.618-9.068"
+ },
+ {
+  "sfx": "riser",
+  "t": 13.281,
+  "on": "lands on Line 2",
+  "beat": "بالنسبة لي",
+  "placed": "11.981-13.281"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 14.862,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "للصفر المادي",
+  "placed": 15.012,
+  "note": "whoosh peak at mid-sweep"
+ }
+]
