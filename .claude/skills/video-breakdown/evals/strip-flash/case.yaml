@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: strip-flash
+expected_outcome: |
+  A breakdown of a 12 s clip made in code: a band of 7 columns in which pictures change one column at a time, each
+  column flashing white for about one frame before its new picture (a piano key strip reveal, 钢琴卡点闪白), not
+  whole-frame wipes or jump cuts. The reply gives the column order of each picture (3,5,7,2,4,6,1 then
+  2,4,6,7,5,3,1, 4,6,2,7,5,3,1 and 7,1,6,2,5,3,4), that every column cuts to black together near 11 s, that the
+  changes land on the piano-like notes rather than a steady beat grid, and that each picture has its own colour.
+context:
+  scaffold_script: place-files.sh

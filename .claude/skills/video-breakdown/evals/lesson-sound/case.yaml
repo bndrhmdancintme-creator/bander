@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: lesson-sound
+expected_outcome: |
+  A breakdown of the sound of a 16 s lesson clip made in code. The reply reports that the music changes near 9 s
+  from about 120 BPM to about 96 BPM and gets louder, with a tempo for each part rather than one for the whole clip,
+  and that one sudden sound off the beat sits near 5.4 s, as a candidate sound effect apart from the music's beats.
+  It gives sound names only as suggestions with what was measured, and says it did not hear the clip.
+context:
+  scaffold_script: place-files.sh

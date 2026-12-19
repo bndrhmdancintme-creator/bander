@@ -1,0 +1,77 @@
+# 剪映 / CapCut terms in Simplified Chinese, for tutorials about the app.
+# One term per line. Words after it, separated by spaces, are what Whisper was seen to write instead; those get a
+# suggested fix. Other near misses of terms of three characters or more are only flagged for a person to check.
+# These words are never given to Whisper: a prompt with names or terms made it invent lines in our tests.
+# Add a mishearing only after a person confirmed it on a real recording.
+剪映
+剪辑
+关键帧 关键针 关键真 关键震
+双指 双子
+画中画 画中化
+抠像 扣像 口像
+智能抠像 智能扣像
+描边 苗边
+单层描边 单层苗边
+蒙版 蒙板 盟版 萌版 萌板
+转场
+特效
+贴纸 贴子
+文本
+朗读
+文本朗读
+定格
+变速
+曲线变速
+倒放
+镜像
+裁剪
+滤镜
+调节
+动画
+入场动画
+出场动画
+组合动画
+打字机
+笔刷
+层级
+轨道
+主轨
+时间线
+不透明度
+混合模式
+识别字幕
+画布
+素材
+音效
+音频
+分割
+复制
+删除
+波峰 播峰
+调大 条大
+拉长 拉强
+闪白
+画面特效
+作用对象
+卡点
+踩点
+节拍
+标记
+镜面
+字间距
+快闪 快响
+渐显
+渐隐 渐影
+渐显渐隐 渐显渐影
+对齐 对积
+全局应用 全局运用
+全局
+滑屏
+向左滑屏
+闪黑
+滑屏闪黑
+震动
+温柔细闪
+滑轨拖移
+自动踩点
+替换
