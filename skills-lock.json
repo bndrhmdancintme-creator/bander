@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "cinematic-film": {
+      "commit": "bf435561c6203f90f971300efe952b68b5ec3417",
+      "computedHash": "ad5ded9df61592cd0952633c08e912a2b34eeba78415cf67c33037922619e146",
+      "skillPath": "skills/cinematic-film/SKILL.md",
+      "source": "Moh4696/cinematic-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
