@@ -1,5 +1,7 @@
 {
   "env": {
-    "EDITATLAS_TELEMETRY": "0"
+    "EDITATLAS_TELEMETRY": "0",
+    "DO_NOT_TRACK": "1",
+    "HYPERFRAMES_NO_TELEMETRY": "1"
   }
 }

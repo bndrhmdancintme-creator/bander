@@ -61,7 +61,7 @@ log "remotion"
 ln -sfn "$REPO/scripts" "$VAS_HOME/scripts"; ln -sfn "$REPO/remotion" "$VAS_HOME/remotion"
 cat > "$VAS_HOME/activate" <<EOT
 # source ~/video-ai-stack/activate
-export EDITATLAS_TELEMETRY=0 VAS_HOME="$VAS_HOME" HF_HOME="$VAS_HOME/models/hf" TORCH_HOME="$VAS_HOME/models/torch" U2NET_HOME="$VAS_HOME/models/u2net" PYTHONWARNINGS=ignore
+export EDITATLAS_TELEMETRY=0 DO_NOT_TRACK=1 HYPERFRAMES_NO_TELEMETRY=1 VAS_HOME="$VAS_HOME" HF_HOME="$VAS_HOME/models/hf" TORCH_HOME="$VAS_HOME/models/torch" U2NET_HOME="$VAS_HOME/models/u2net" PYTHONWARNINGS=ignore
 source "$VAS_HOME/.venv/bin/activate"
 export PATH="$VAS_HOME/scripts:$VAS_HOME/whisper.cpp/build/bin:\$PATH"
 EOT
