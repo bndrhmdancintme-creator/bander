@@ -4,7 +4,7 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VAS_HOME="${VAS_HOME:-$HOME/video-ai-stack}"
-WHISPER_MODEL="${VAS_WHISPER:-small}"           # small | medium | large-v3-turbo | large-v3
+WHISPER_MODEL="${VAS_WHISPER:-large-v3-turbo}"  # large-v3-turbo | large-v3 | medium | small
 mkdir -p "$VAS_HOME"/{fonts,models,projects,bin}
 log(){ printf '\n\033[1;33m== %s\033[0m\n' "$*"; }
 

@@ -4,7 +4,7 @@ Open-source, CPU-only video editing, motion-graphics and audio-post toolkit for 
 Code lives here; heavy, rebuildable assets (venv, models, fonts, whisper.cpp build) live in `~/video-ai-stack`.
 
 ```bash
-bash video-ai-stack/setup.sh            # idempotent install/rebuild (VAS_WHISPER=large-v3-turbo for best Arabic)
+bash video-ai-stack/setup.sh            # idempotent install/rebuild (VAS_WHISPER=small for a lighter model)
 source ~/video-ai-stack/activate        # venv + PATH + HF cache
 bash video-ai-stack/tests/run_all.sh    # smoke-tests every tool
 ```
@@ -24,7 +24,7 @@ bash video-ai-stack/tests/run_all.sh    # smoke-tests every tool
 
 | Script | Does |
 |---|---|
-| `transcribe.py IN [--lang ar] [--model large-v3-turbo]` | JSON with word timestamps + `.srt` + 9:16 `.ass` captions (Tajawal, RTL-shaped by libass) |
+| `transcribe.py IN [--lang ar] [--model large-v3-turbo] [--no-vad]` | Filters known Whisper hallucinations (e.g. "ترجمة نانسي قنقر"); JSON with word timestamps + `.srt` + 9:16 `.ass` captions (Tajawal, RTL-shaped by libass) |
 | `scenes.py IN [--split DIR]` | Cut list, shot-length stats, optional split into clips |
 | `audio_analyze.py IN` | Tempo, beats, onsets, energy peaks, integrated LUFS, non-silent ranges |
 | `sfx_mix.py VIDEO OUT --sfx a.wav@1.2:-3 … --music bed.mp3:-18 --lufs -14` | Place SFX, sidechain-duck music under dialogue, two-pass loudnorm |
@@ -50,5 +50,5 @@ npx remotion render src/index.ts ArabicTitle out.mp4 --props='{"title":"…","su
 
 ## Known limits
 
-- No GPU: Whisper large-v3 runs on CPU (roughly real time or slower); `small` is the default.
+- No GPU: default ASR model is large-v3-turbo (int8, ~1.6 GB). Use `--model large-v3` for maximum accuracy (slower) or `small` for speed.
 - Demucs needs download.pytorch.org and download-r2.pytorch.org (now allowed in the "bander" environment). PyPI torch would pull ~3 GB of CUDA libraries.
