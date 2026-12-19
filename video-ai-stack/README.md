@@ -52,3 +52,9 @@ npx remotion render src/index.ts ArabicTitle out.mp4 --props='{"title":"…","su
 
 - No GPU: default ASR model is large-v3-turbo (int8, ~1.6 GB). Use `--model large-v3` for maximum accuracy (slower) or `small` for speed.
 - Demucs needs download.pytorch.org and download-r2.pytorch.org (now allowed in the "bander" environment). PyPI torch would pull ~3 GB of CUDA libraries.
+
+## GSAP (`gsap-kit/`)
+
+`render.mjs` seeks a paused GSAP timeline (`window.TL`) frame by frame in headless Chromium and pipes PNGs into ffmpeg:
+`cd gsap-kit && npm ci && node render.mjs title.html out.mp4 30`. `title.html` is a 9:16 Arabic title (SplitText by words, so letters stay joined).
+Playwright is pinned to 1.63 to match the pre-installed browser. Return nothing from `page.evaluate` (a GSAP timeline or FontFaceSet cannot be serialized and hangs).

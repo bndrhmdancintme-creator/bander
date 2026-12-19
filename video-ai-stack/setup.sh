@@ -12,7 +12,7 @@ log "system packages (ffmpeg, cairo/pango for manim, sox, espeak-ng, build tools
 if command -v apt-get >/dev/null; then
   SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
   $SUDO apt-get update -qq
-  $SUDO apt-get install -y -qq ffmpeg imagemagick libcairo2-dev libpango1.0-dev pkg-config sox espeak-ng cmake build-essential git curl >/dev/null
+  $SUDO apt-get install -y -qq ffmpeg imagemagick libegl1 libgl1 libcairo2-dev libpango1.0-dev pkg-config sox espeak-ng cmake build-essential git curl >/dev/null
 fi
 
 log "python venv + libraries"
@@ -22,7 +22,7 @@ export PATH="$HOME/.local/bin:$PATH"
 VIRTUAL_ENV="$VAS_HOME/.venv" uv pip install -q -p "$VAS_HOME/.venv/bin/python" \
   auto-editor "scenedetect[opencv-headless]" moviepy opencv-contrib-python-headless faster-whisper \
   librosa pydub soundfile pyloudnorm arabic-reshaper python-bidi pillow numpy scipy scikit-learn \
-  scikit-image matplotlib imagehash colour-science pysubs2 yt-dlp ffmpeg-python manim "rembg[cpu]"
+  scikit-image matplotlib imagehash colour-science pysubs2 yt-dlp ffmpeg-python manim "rembg[cpu]" "skia-python>=87.6"
 # Demucs needs PyTorch; the CPU wheel index (download.pytorch.org) must be reachable.
 if [ "${VAS_DEMUCS:-1}" = 1 ]; then
   VIRTUAL_ENV="$VAS_HOME/.venv" uv pip install -q -p "$VAS_HOME/.venv/bin/python" --index-strategy unsafe-best-match \
