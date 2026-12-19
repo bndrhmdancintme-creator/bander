@@ -21,5 +21,5 @@ t manim-arabic   bash -c "cd '$O' && manim -ql --format=mp4 -o manim_ar '$REPO/t
 t remotion-mp4   bash -c "cd '$REPO/remotion' && npx remotion render src/index.ts ArabicTitle '$O/title.mp4' --log=error && echo ok"
 t remotion-4444  bash -c "cd '$REPO/remotion' && npx remotion render src/index.ts ArabicTitleOverlay '$O/ov.mov' --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png --log=error && ffprobe -v error -select_streams v -show_entries stream=pix_fmt -of csv=p=0 '$O/ov.mov'"
 t remotion-webm  bash -c "cd '$REPO/remotion' && npx remotion render src/index.ts ArabicTitleOverlay '$O/ov.webm' --codec=vp9 --pixel-format=yuva420p --image-format=png --log=error && echo ok"
-t demucs         bash -c "python -c 'import demucs' 2>/dev/null && echo installed || { echo 'not installed (needs download.pytorch.org)'; false; }"
+t demucs         bash -c "ffmpeg -v error -y -i '$T' -vn -ar 44100 -ac 2 '$O/mix.wav' && TORCH_HOME=$VAS_HOME/models/torch demucs --two-stems=vocals -n htdemucs -o '$O/stems' '$O/mix.wav' >/dev/null 2>&1 && ls '$O/stems/htdemucs/mix' | tr '\\n' ' '"
 echo; echo "passed $pass  failed $fail"

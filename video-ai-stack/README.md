@@ -16,7 +16,7 @@ bash video-ai-stack/tests/run_all.sh    # smoke-tests every tool
 | Core engine | FFmpeg 6.1 (x264, x265, libass, HarfBuzz, FriBidi, FreeType, libvpx, SVT-AV1, ProRes, vidstab, zimg), Auto-Editor, PySceneDetect, MoviePy 2, OpenCV 5 |
 | Motion graphics | Remotion 4 (React; 1080×1920 @30fps; MP4, ProRes 4444 + WebM VP9 with alpha), Manim, Pillow + libraqm (native Arabic shaping), arabic-reshaper + python-bidi (fallback) |
 | Fonts | Tajawal (Medium→Black), Cairo VF, IBM Plex Sans Arabic, Noto Sans/Kufi Arabic, Almarai, Readex Pro, Changa, Lalezar, Rubik |
-| Audio intelligence | faster-whisper (word timestamps; ar/en), whisper.cpp, librosa, pydub, pyloudnorm, SoX; Demucs (needs download.pytorch.org) |
+| Audio intelligence | faster-whisper (word timestamps; ar/en), whisper.cpp, librosa, pydub, pyloudnorm, SoX; Demucs (htdemucs, CPU torch) |
 | Reference/grade | `ref_analyze.py`, `color_match.py` (.cube LUT → ffmpeg `lut3d`), colour-science, imagehash, yt-dlp |
 | Agent skills | Official Remotion skills in `../.claude/skills/remotion-*` |
 
@@ -51,4 +51,4 @@ npx remotion render src/index.ts ArabicTitle out.mp4 --props='{"title":"…","su
 ## Known limits
 
 - No GPU: Whisper large-v3 runs on CPU (roughly real time or slower); `small` is the default.
-- Demucs requires `download.pytorch.org` for the CPU wheel (PyPI's torch pulls about 3 GB of CUDA libraries).
+- Demucs needs download.pytorch.org and download-r2.pytorch.org (now allowed in the "bander" environment). PyPI torch would pull ~3 GB of CUDA libraries.
