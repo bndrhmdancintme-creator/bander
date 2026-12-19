@@ -13,6 +13,7 @@ typography layer, so no phrase is shown twice in the same language (rule 3).
 """
 import re
 
+import illus as I
 from engine import (BigText, Card, Chalk, Counter, DotField, Film, Ledger, OpenLedger, PaperDoc, PenMark,
                     Route, Stamp, StringLine, XMarker, CREAM, RED, WHITE, text_width)
 
@@ -90,115 +91,111 @@ def build_film(doc):
     hero(2, 80, 120, 1.25, rot=0.6)
     hero(3, 0, 2400, 0.95, rot=-0.4)
 
+    def sk(x, y, groups, size=2200, **kw):
+        """A literal line drawing (illus.py), timed to the words; size 2200 at zoom 1 clears the text band."""
+        return add(I.Sketch(x, y, size, groups, **kw))
+
     # ================================================================ 2 TENSION
-    y = 8000
-    add(Chalk(-1300, y - 300, [S(4) + 0.1 + k * 0.09 for k in range(16)], height=600, gap=170, rgb=CREAM, width=34,
-              strike_t=T2(4) - 0.1))
-    add(Stamp("RELEASED", 0, y + 150, size=360, rot=7, t_in=T2(4) + 0.1, rgb=RED))
+    y = 8000                                                         # خرجت من السجن -> cell bars, door open, he walks out
+    sk(0, y, I.prison(S(4) + 0.05, T2(4) - 0.1))
     hero(4, 0, y, 1.0, rot=0.8)
-    hero(5, 900, y + 600, 1.45, rot=-0.5, strength=0.85, radius=900, drift=(250, 120, 1.08))   # alone: tight, dark
+    y = 10600                                                        # يطبطب علي -> alone on a bench, the hand that is not there
+    sk(0, y, I.alone(S(5) + 0.1, Wd(5, "يطبطب") - 0.1))
+    hero(5, 0, y, 1.05, rot=-0.5, strength=0.85, radius=1500, drift=(120, 60, 1.06))
 
-    y = 11800
-    add(Ledger(0, y, 2200, rot=3, t_in=Wd(6, "أسوأ") - 0.25, label="ACCOUNTS", cloth=(70, 40, 30)))
-    hero(6, 0, y, 1.05, rot=1.2)
-    y = 14800
-    add(BigText("0", 0, y + 700, 2300, T2(7) + 0.05, hit=0.55))
-    add(PenMark("ellipse", 0, y - 100, 2000, 2300, t_in=T2(7) + 0.35, dur=0.55, width=34, rgb=RED))
-    hero(7, 0, 13300, 0.62, rot=0.4, until=T2(7) - 0.05, strength=0.4)
-    film.cam(T2(7) + 0.3, 0, y + HERO_OFF / 0.95, 0.95, -0.8)
-    film.focus(T2(7) + 0.3, 0, y, 1600, 0.6)
-    film.cam(E(7) - 0.1, 0, y + HERO_OFF / 1.0, 1.0, -0.4)
+    y = 13300                                                        # أسوأ -> the line falls
+    sk(0, y, I.worse(S(6) + 0.05, Wd(6, "أسوأ") - 0.2))
+    hero(6, 0, y, 1.0, rot=1.0)
+    y = 16000                                                        # للصفر المادي -> an empty wallet, a 0 inside
+    sk(0, y, I.wallet(S(7) + 0.05))
+    add(BigText("0", 0, y + 620, 900, T2(7) + 0.05, rgb=GOLD, hit=0.55))
+    hero(7, 0, y, 1.0, rot=-0.6)
 
-    y = 18200
-    add(FitCard(0, y, 2900, 1500, S(8) + 0.05, title="REBUILD", lines=["EVERYTHING, FROM ZERO"], rgb=(241, 233, 216),
-             accent=GOLD_D, title_size=330, body_size=150, rot=-1.5))
+    y = 18700                                                        # أعيد ترتيب حياتي -> a wall rebuilt brick by brick
+    sk(0, y, I.bricks(S(8) + 0.05, E(8) - 0.3))
     hero(8, 0, y, 1.0, rot=-1.0)
-    add(StringLine((0, y + 800), (-1200, y + 3300), t_in=T2(9) - 0.3, dur=1.1, persist=True))
-    hero(9, -500, y + 1900, 0.8, rot=0.5, at=T2(9))
+    y = 21400                                                        # أدور على حل -> a magnifier finds the key
+    sk(0, y, I.magnifier(S(9) + 0.1, Wd(9, "حل")))
+    hero(9, 0, y, 1.0, rot=0.5)
 
-    y = 22200
-    add(Counter(-1200, y + 600, 1500, 12, S(10) + 0.15, dur=Wd(10, "12") - S(10), suffix=" HRS", caption="A DAY · THREE MONTHS", rgb=WHITE))
+    y = 24100                                                        # 12 ساعة -> a clock spinning through the hours
+    sk(1250, y - 150, I.clock(S(10) + 0.05, E(10), fast=8.0), size=1500)
+    add(Counter(-650, y + 400, 900, 12, S(10) + 0.15, dur=Wd(10, "12") - S(10), suffix=" HRS", caption="A DAY · 3 MONTHS", rgb=WHITE))
     film.cue("clock", S(10), 0.35, dur=round(E(10) - S(10), 2))
-    hero(10, -1200, y, 1.0, rot=-0.6)
-    y = 26400
-    add(Chalk(-2000, y - 300, [S(11) + 0.15 + k * 0.11 for k in range(24)], height=520, gap=170, rgb=CREAM, width=30))
-    hero(11, -100, y, 0.9, rot=0.6)
+    hero(10, 0, y, 1.0, rot=-0.6)
+    y = 26800                                                        # أشتغل على نفسي -> at the desk, lamp on, night window
+    sk(0, y, I.desk(S(11) + 0.05))
+    hero(11, 0, y, 1.0, rot=0.6)
 
-    y = 28800
-    for k, dy in enumerate((-260, 0, 260)):
-        add(PenMark("underline", 0, y + dy, 5400, 120, t_in=S(12) + k * 0.12, dur=0.7, width=34 - k * 6, seed=4 + k,
-                    rgb=(70, 150, 160), sfx=k == 0))
-    add(XMarker(-1500, y + 900, "HERE", t_in=S(12) + 0.1, side="right", size=1.6, label_size=190))
-    add(XMarker(1500, y - 900, "THE OTHER SIDE", t_in=T2(12), side="left", size=1.6, label_size=190))
-    add(Route((-1500, y + 900), (1500, y - 900), t_in=T2(12) - 0.25, dur=0.7, bend=0.25, width=26, rgb=GOLD))
-    hero(12, 0, y, 0.85, rot=-0.6)
+    y = 29500                                                        # الجانب الثاني من النهر -> a river, the far bank lit
+    sk(0, y, I.river(S(12) + 0.05, Wd(12, "الجانب")), size=2400)
+    hero(12, 0, y, 0.95, rot=-0.6)
 
-    y = 32200
-    add(Counter(0, y + 700, 2000, 90, Wd(13, "90") - 0.1, dur=1.1, caption="DAYS", rgb=GOLD))
+    y = 32300                                                        # 90 يوم -> a calendar page counting to 90
+    sk(0, y, I.calendar(S(13) + 0.05, "DAYS"), size=2000)
+    add(Counter(0, y + 450, 820, 90, Wd(13, "90") - 0.1, dur=1.1, rgb=GOLD))
     for k in range(3):
         film.cue("heartbeat", S(13) + 0.2 + k * 0.85, 0.5)
     film.cue("riser", T2(13) - 0.9, 0.35, dur=0.9)
-    hero(13, 0, y, 0.95, rot=0.4)
+    hero(13, 0, y, 1.0, rot=0.4)
 
     # ================================================================ 3 TURN
-    y = 37000
-    add(FitCard(0, y, 3000, 1700, S(14) + 0.2, title="MARKETING AGENCY", lines=["OPENED ON DAY 90"], rgb=(241, 233, 216),
-             accent=GOLD_D, title_size=300, body_size=150))
+    y = 37000                                                        # أفتح وكالة تسويق -> the agency storefront (cracks at تنهار)
+    sk(0, y, I.storefront(S(14) + 0.15, "MARKETING AGENCY", t_crack=T2(25) + 0.05, t_fall=T2(25) + 0.35), size=2300)
+    film.cue("impact", T2(25) + 0.05, 0.5)
     hero(14, 0, y, 1.0, rot=-0.5)
 
-    yc = 40200
+    yc = 40600                                                       # العميل الأول / الثاني -> clients walk in; عملاء -> a crowd
     t_lose1, t_lose2 = Wd(26, "عميل"), Wd(27, "عميل")
-    add(FitCard(-1400, yc, 2300, 1150, S(15) + 0.2, title="CLIENT 01", lines=["SIGNED"], rgb=(236, 228, 210), accent=GOLD_D,
-             title_size=260, body_size=130, rot=-2, t_out=t_lose1 + 0.2))
-    add(FitCard(1400, yc + 150, 2300, 1150, S(16) + 0.2, title="CLIENT 02", lines=["SIGNED"], rgb=(236, 228, 210), accent=GOLD_D,
-             title_size=260, body_size=130, rot=2, t_out=t_lose2 + 0.2))
-    pts = [(-2600 + (k % 7) * 870 + ((k // 7) % 2) * 300, yc + 1300 + (k // 7) * 380) for k in range(21)]
-    add(DotField(pts, S(17), T2(17) + 0.5, rgb=GOLD, r=70, t_out=T2(26)))
-    hero(15, -1300, yc, 0.95, rot=-1.2)
-    hero(16, 1300, yc + 100, 0.95, rot=1.0)
-    hero(17, 0, yc + 700, 0.62, rot=0.0, strength=0.35)
+    sk(-1050, yc, I.walker(S(15) + 0.15, "CLIENT 01", frm=-420, to=0), size=1900, t_out=t_lose1 + 0.1)
+    sk(1050, yc, I.walker(S(16) + 0.15, "CLIENT 02", frm=420, to=0), size=1900, t_out=t_lose2 + 0.1)
+    order = [(k * 8) % 21 for k in range(21)]
+    leave = [0.0] * 21
+    for j, k in enumerate(order):
+        leave[k] = t_lose1 + 0.15 + (E(27) - 0.5 - t_lose1) * j / 20
+    sk(0, yc + 1900, I.crowd(S(17) + 0.05, T2(17) + 0.4, t_leave=leave), size=2300, sound=None)
+    hero(15, -1050, yc, 1.0, rot=-1.2)
+    hero(16, 1050, yc, 1.0, rot=1.0)
+    hero(17, 0, yc + 1600, 0.7, rot=0.0, strength=0.35)
 
-    y = 45800
-    add(StringLine((0, yc + 2200), (0, y - 1700), t_in=S(18) + 0.1, dur=1.0, persist=True))
+    y = 47200
+    add(StringLine((0, yc + 2900), (0, y - 1700), t_in=S(18) + 0.1, dur=1.0, persist=True))
     add(PaperDoc(0, y, 2700, 3500, rot=1.8, t_in=S(19) + 0.05,
                  header=(("PARTNERSHIP AGREEMENT", 170, "cond"), ("RECREATION", 80, "mono")), rows=15))
-    add(Stamp("SIGNED", 250, y + 900, size=380, rot=-8, t_in=T2(19) - 0.05, rgb=GOLD_D))
+    sk(-150, y + 1150, I.pen_sign(Wd(19, "عقد") - 0.1), size=1500)                # the pen signs it
+    add(Stamp("SIGNED", 350, y + 500, size=380, rot=-8, t_in=T2(19) - 0.05, rgb=GOLD_D))
     hero(18, 0, y - 2400, 0.85, at=S(18) + 0.4)
     hero(19, 0, y + 200, 0.8, rot=1.0)
-    add(Route((-1700, y + 3500), (1700, y + 2300), t_in=S(20) + 0.1, dur=1.0, bend=-0.3, width=30, rgb=GOLD))
-    hero(20, 0, y + 1200, 0.5, rot=-0.4, strength=0.3, radius=4000)
+    y = 50900                                                        # الحياة بدأت تتحسن -> the sun comes up
+    sk(0, y, I.sunrise(S(20) + 0.1))
+    hero(20, 0, y, 1.0, rot=-0.4)
 
-    y = 51800
-    add(FitCard(0, y, 3100, 2100, S(21) + 0.05, title="THE PLAN", rgb=(241, 233, 216), accent=GOLD_D, title_size=280, body_size=165,
-             lines=["1  BUILD THE AGENCY", "2  OPEN AN ACCOUNT", "3  HELP PEOPLE"]))
-    add(PenMark("underline", 0, y + 640, 1900, 40, t_in=Wd(23, "أفيد"), dur=0.5, width=26, rgb=GOLD_D))
-    hero(21, 0, y, 0.95)
-    hero(22, 0, y + 100, 1.0, rot=0.6)
-    hero(23, 0, y + 350, 1.05, rot=-0.4)
+    y = 53800                                                        # هدف -> a target, the arrow lands on هدف
+    sk(0, y, I.target(S(21) + 0.05, Wd(21, "هدف") + 0.05), size=2000)
+    hero(21, 0, y, 1.0)
+    sk(3800, y, I.stairs(S(22) + 0.05, T2(22) + 0.4))               # أوصل لمرحلة حلوة -> he climbs to the flag
+    hero(22, 3800, y, 1.0, rot=0.6)
+    sk(7600, y, I.phone(S(23) + 0.05, None, None, extra=I.hearts(Wd(23, "أفيد"), [(-330, -300), (320, -360), (-360, 80), (360, 20), (0, -520)])))
+    hero(23, 7600, y, 1.0, rot=-0.4)                                 # حساب أفيد الناس -> an account, hearts rising
 
-    hero(24, 0, 37000, 0.9, rot=1.0)                                 # back to the agency
-    add(Stamp("COLLAPSING", 0, 37150, size=360, rot=-7, t_in=T2(25) + 0.05, rgb=RED))
-    hero(25, 0, 37000, 0.95, rot=-0.8)
-    hero(26, 0, yc + 400, 0.6, rot=0.8, strength=0.45)
-    hero(27, 0, yc + 600, 0.55, rot=-0.4, strength=0.5)
+    hero(24, 0, 37000, 0.95, rot=1.0)                                # back to the agency
+    hero(25, 0, 37000, 0.95, rot=-0.8)                               # تنهار -> it cracks and sinks
+    hero(26, 0, yc + 1750, 0.95, rot=0.8, strength=0.45)            # أخسر عميل ورا الثاني -> the crowd empties
+    hero(27, 0, yc + 1750, 0.9, rot=-0.4, strength=0.5)
 
-    y = 56500
-    add(FitCard(0, y, 3000, 1600, S(28) + 0.2, title="HIKMAT BANDER", lines=["A NEW ACCOUNT"], rgb=DARK, text_rgb=WHITE,
-             accent=GOLD, title_size=320, body_size=150))
+    y = 56500                                                        # أسوي حكمة بندر -> a new account on the phone
+    sk(0, y, I.phone(S(28) + 0.1, "HIKMAT BANDER", extra=[I.rays(Wd(29, "بتوفيق") - 0.1)]))   # بتوفيق الله -> light from above
     hero(28, 0, y, 1.0, rot=0.6)
-    add(PenMark("underline", 0, y + 950, 2600, 40, t_in=T2(29), dur=0.5, width=28, rgb=GOLD))
-    hero(29, 0, y + 200, 1.1, rot=-0.4)
-    y = 59800
+    hero(29, 0, y - 100, 1.05, rot=-0.4)
+    y = 60400                                                        # 10,000 متابع -> the count, and the people arriving
     add(Counter(0, y + 600, 1300, 10000, Wd(30, "10,000") - 0.15, dur=1.4, caption="FOLLOWERS · ONE WEEK", rgb=GOLD))
-    add(DotField([(-2200 + (k % 9) * 550, y + 1100 + (k // 9) * 320) for k in range(27)], Wd(30, "10,000"), T2(30) + 0.6, rgb=CREAM, r=46))
-    hero(30, 0, y, 0.9, rot=0.5)
+    sk(0, y - 1400, I.heads(Wd(30, "10,000") - 0.1, n=17), size=3000, sound=None)
+    hero(30, 0, y - 200, 0.9, rot=0.5)
 
     # ================================================================ 4 DECISION
-    y = 64200
-    add(BigText("?", 0, y + 500, 1300, S(31) + 0.1))
-    add(Route((0, y + 900), (-2000, y + 3300), t_in=Wd(31, "أصعب") - 0.1, dur=0.8, bend=0.2, width=26, rgb=WHITE))
-    add(Route((0, y + 900), (2000, y + 3300), t_in=Wd(31, "أصعب") + 0.1, dur=0.8, bend=-0.2, width=26, rgb=GOLD))
-    hero(31, 0, y + 900, 0.62, strength=0.35)
+    y = 64200                                                        # أصعب قرار -> a crossroads with a signpost
+    sk(0, y + 900, I.crossroads(S(31) + 0.05, Wd(31, "أصعب") - 0.1), size=2500)
+    hero(31, 0, y + 900, 0.9)
     yf = y + 4400
     t_cut = Wd(35, "أقطع")
     add(FitCard(-2000, yf, 2600, 1300, S(32) + 0.1, title="THE AGENCY", lines=["GROW IT FIRST"], rgb=(236, 228, 210),
@@ -206,162 +203,167 @@ def build_film(doc):
     add(FitCard(2000, yf, 2600, 1300, S(33) + 0.2, title="HIKMAT BANDER", lines=["THEN THIS"], rgb=DARK, text_rgb=WHITE,
              accent=GOLD, title_size=280, body_size=140, rot=1.5))
     add(PenMark("ellipse", 2000, yf, 3200, 1900, t_in=T2(34) + 0.2, dur=0.6, width=30, rgb=GOLD))
-    add(PenMark("strike", -2000, yf, 2900, 300, t_in=t_cut, dur=0.25, width=40, rgb=RED))
+    sk(0, yf, I.rope(S(35) + 0.05, t_cut), size=1560, t_out=t_cut + 1.6, sound=None)     # أقطع -> scissors cut the rope
+    sk(0, yf - 330, I.scissors(t_cut), size=1300, rot=90, t_out=t_cut + 1.2, sound="snip")
     hero(32, -2000, yf, 0.95, rot=-1.0)
     hero(33, 2000, yf, 0.95, rot=1.0)
     hero(34, 2000, yf, 1.1, rot=0.4)
     hero(35, 0, yf, 0.6, strength=0.3)
-    hero(36, 2000, yf, 1.35, rot=0.8, strength=0.85, radius=1300)
+    sk(4400, yf - 100, I.growth(S(36) + 0.1), size=1600)            # أكبر حساب -> bars climb beside it
+    hero(36, 3100, yf, 0.75, rot=0.8, strength=0.6)
 
-    y = 73200
-    add(OpenLedger(0, y, 3000, rot=-1.5, t_in=S(37) + 0.05, entry="apologized to every client"))
-    hero(37, 0, y, 0.85, rot=-0.6)
-    hero(38, 0, y + 200, 0.95, rot=0.5)
+    y = 73200                                                        # اعتذرت من الأشخاص -> he bows to them: SORRY
+    sk(0, y, I.apology(S(37) + 0.05, S(38) + 0.05), size=2300)
+    hero(37, 0, y, 1.0, rot=-0.6)
+    hero(38, 0, y + 100, 0.95, rot=0.5)
 
-    hero(39, 0, 45800, 0.78, rot=0.8)                               # back to the contract
-    add(Stamp("CANCELLED", 0, 45700, size=470, rot=-12, t_in=Wd(40, "عقد") - 0.05, rgb=RED))
+    hero(39, 0, 47200, 0.78, rot=0.8)                               # back to the contract
+    sk(0, 47100, I.tear(Wd(40, "عقد") - 0.05), size=2500, sound="snip")             # ألغي عقد -> torn in two
+    add(Stamp("CANCELLED", 0, 46600, size=470, rot=-12, t_in=Wd(40, "عقد") + 0.1, rgb=RED))
     film.cue("boom", Wd(40, "عقد"), 0.45)
-    hero(40, 0, 45600, 0.95, rot=-1.0)
+    hero(40, 0, 47000, 0.95, rot=-1.0)
 
-    y = 78000
-    add(Ledger(-1100, y, 1900, rot=-4, t_in=Wd(41, "وطبعا") - 0.1, label="COMMITMENTS", cloth=(60, 44, 30)))
-    add(Ledger(1100, y + 700, 1900, rot=5, t_in=Wd(42, "والمسؤوليات") - 0.1, label="RESPONSIBILITIES", cloth=(44, 40, 52)))
-    hero(41, -500, y + 200, 0.75, rot=-0.8)
-    hero(42, 200, y + 450, 0.7, rot=0.6)
+    y = 78300                                                        # الالتزامات / المسؤوليات -> the load on his back grows
+    sk(0, y, I.burden(Wd(41, "وطبعا") - 0.2, Wd(42, "والمسؤوليات") - 0.1), size=2200)
+    hero(41, 0, y, 1.0, rot=-0.8)
+    hero(42, 0, y - 150, 1.0, rot=0.6)
 
-    y = 82500                                                       # faith: darkness, then the light opens
-    hero(43, 0, y, 1.5, rot=-0.3, strength=0.93, radius=500, drift=(0, 80, 1.1))
-    film.cam(T2(44), 0, y + HERO_OFF / 1.7, 1.7, 0.0)
-    film.focus(T2(44) - 0.05, 0, y, 300, 0.95)
-    add(Route((1900, y), (-1900, y), t_in=T2(44) - 0.05, dur=0.7, bend=0.0, width=14, rgb=GOLD, sfx=False))
-    add(XMarker(0, y, None, t_in=T2(44) + 0.1, size=1.4, sfx=False))
+    y = 82500                                                        # الإيمان -> in the dark, one candle lights
+    sk(0, y, I.candle(S(43) + 0.4, T2(44) - 0.05), size=2000, sound=None)
+    hero(43, 0, y, 1.35, rot=-0.3, strength=0.93, radius=650, drift=(0, 60, 1.08))
+    film.cam(T2(44), 0, y + HERO_OFF / 1.5, 1.5, 0.0)
+    film.focus(T2(44) - 0.05, 0, y, 500, 0.95)
     film.focus(T2(44) + 0.9, 0, y, 2600, 0.35)
     film.cam(E(44), 0, y + HERO_OFF / 1.2, 1.2, 0.2)
-    add(Chalk(-1500, y + 1900, [S(45) + 0.2 + k * 0.14 for k in range(14)], height=500, gap=230, rgb=CREAM, width=30))
+    y = 85400                                                        # أعطيت كل الوقت -> an hourglass pouring out
+    sk(0, y, I.hourglass(S(45) + 0.1, E(45)), size=1800)
     film.cue("clock", S(45), 0.3, dur=round(E(45) - S(45), 2))
-    hero(45, 0, y + 2100, 0.85)
+    hero(45, 0, y, 1.0)
 
     # ================================================================ 5 PROOF
-    y = 87500
-    add(Counter(0, y + 600, 1600, 8, Wd(46, "ثمانية") - 0.1, dur=0.8, caption="MONTHS", rgb=WHITE))
+    y = 88200                                                        # ثمانية أشهر -> calendar to 8
+    sk(0, y, I.calendar(S(46) + 0.05, "MONTHS"), size=2000)
+    add(Counter(0, y + 450, 820, 8, Wd(46, "ثمانية") - 0.1, dur=0.8, rgb=WHITE))
     hero(46, 0, y, 1.0, rot=0.6)
-    y = 90800
-    add(FitCard(0, y, 3100, 1800, S(47) + 0.05, title="NOMINATED", lines=["BEST CONTENT CREATOR", "IN THE WORLD"], rgb=DARK,
-             text_rgb=WHITE, accent=GOLD, title_size=330, body_size=165))
-    add(PenMark("underline", 0, y + 720, 2500, 40, t_in=T2(47) + 0.1, dur=0.45, width=28, rgb=GOLD))
+    y = 91200                                                        # جائزة أفضل صانع محتوى -> the trophy
+    sk(0, y, I.trophy(S(47) + 0.05, "NOMINATED · BEST CREATOR"), size=2200)
     hero(47, 0, y, 1.0, rot=-0.6)
-    y = 94600
-    add(FitCard(-1300, y, 2500, 1300, S(48) + 0.05, title="FIRST TOUR", lines=["ROUND ONE · DONE"], rgb=(236, 228, 210),
-             accent=GOLD_D, title_size=280, body_size=140, rot=-2))
-    add(BigText("3 SHOWS", 1400, y + 1300, 520, Wd(49, "ثلاثة") - 0.1, bar=GOLD, bar_h=0.4))
-    hero(48, -1300, y, 0.95, rot=-1.0)
-    hero(49, 300, y + 1100, 0.7, at=S(49) + 0.2, until=Wd(49, "12") - 0.1)
-    add(Counter(0, y + 3400, 1050, 12000000, Wd(49, "12") - 0.1, dur=1.4, caption="VIEWS", rgb=WHITE))
-    film.cam(Wd(49, "12") + 0.25, 0, y + 2900 + HERO_OFF / 0.85, 0.85, 0.4)
-    film.focus(Wd(49, "12") + 0.25, 0, y + 2900, 1800, 0.6)
-    y = 101000
+    y = 94300                                                        # جولة في المدينة -> a stage, mic, spotlight, the skyline
+    sk(0, y, I.stage(S(48) + 0.05, Wd(48, "المدينة") - 0.1), size=2300)
+    hero(48, 0, y, 1.0, rot=-1.0)
+    y = 97100                                                        # ثلاثة عروض -> three tickets; 12 مليون مشاهدة -> the eye, the count
+    sk(0, y, I.tickets(Wd(49, "ثلاثة") - 0.15), size=2100)
+    hero(49, 0, y, 1.0, at=S(49) + 0.2, until=Wd(49, "12") - 0.1)
+    sk(0, y + 2000, I.eye(Wd(49, "مشاهدة") - 0.4 if Wd(49, "مشاهدة") - 0.4 > Wd(49, "12") else Wd(49, "12")), size=1400)
+    add(Counter(0, y + 3200, 1050, 12000000, Wd(49, "12") - 0.1, dur=1.4, caption="VIEWS", rgb=WHITE))
+    film.cam(Wd(49, "12") + 0.25, 0, y + 2400 + HERO_OFF / 0.85, 0.85, 0.4)
+    film.focus(Wd(49, "12") + 0.25, 0, y + 2400, 1800, 0.6)
+    film.cam(E(49) - 0.1, 0, y + 2400 + HERO_OFF / 0.87, 0.87, 0.2)
+    y = 102600                                                       # 170,000 متابع -> the count over a crowd
     add(Counter(0, y + 600, 1250, 170000, S(50) + 0.2, dur=T2(50) - S(50) + 0.4, caption="FOLLOWERS", rgb=GOLD))
-    hero(50, 0, y, 0.95, rot=-0.5)
+    sk(0, y - 1400, I.heads(S(50) + 0.2, n=17), size=3000, sound=None)
+    hero(50, 0, y - 200, 0.95, rot=-0.5)
 
-    y = 104800
+    y = 106400                                                       # رؤية ... مليون -> binoculars on 1,000,000
     add(BigText("1,000,000", 0, y + 400, 950, S(51) + 0.3, rgb=WHITE))
-    add(FitCard(0, y + 1600, 2600, 900, Wd(52, "براند") - 0.1, title="THEN: A BRAND", rgb=(236, 228, 210), accent=GOLD_D,
-             title_size=300, rot=1.0))
+    sk(0, y + 1300, I.binoculars(S(51) + 0.6), size=1500, t_out=S(53))
+    sk(0, y + 2750, I.tag(Wd(52, "براند") - 0.15, "BRAND"), size=1500, t_out=S(53))  # أفتح براند -> a brand tag
     add(PenMark("strike", 0, y + 50, 4300, 200, t_in=Wd(54, "يوصل"), dur=0.35, width=46, rgb=RED))
-    hero(51, 0, y, 0.85)
-    hero(52, 0, y + 800, 0.8, rot=0.6)
-    hero(53, 0, y + 100, 1.15, rot=-0.6, strength=0.75, drift=(0, 0, 1.08))
-    hero(54, 0, y + 200, 0.9, rot=0.3)
+    hero(51, 0, y + 600, 0.85)
+    hero(52, 0, y + 2000, 0.9, rot=0.6)
+    sk(3900, y + 1000, I.gut(S(53) + 0.05, Wd(53, "صح") - 0.05))     # إحساسي صح -> a heart, then a tick
+    hero(53, 3900, y + 1000, 1.0, rot=-0.6, strength=0.75)
+    hero(54, 0, y + 200, 0.9, rot=0.3)                               # مو لازم أستنى -> the million struck out
 
-    y = 110600
-    add(StringLine((0, y - 3600), (-1500, y - 700), t_in=S(55) + 0.1, dur=1.0, persist=True))
-    hero(55, -700, y - 2000, 0.75)
-    add(FitCard(-1500, y, 2200, 1100, S(56) + 0.15, title="FARES", lines=["FRIEND"], rgb=(236, 228, 210), accent=GOLD_D,
-             title_size=300, body_size=140, rot=-2))
-    add(FitCard(1500, y + 120, 2200, 1100, T2(56), title="BANDER", lines=["PARTNER"], rgb=(236, 228, 210), accent=GOLD_D,
-             title_size=300, body_size=140, rot=2))
-    add(StringLine((-400, y), (400, y + 120), t_in=T2(56) + 0.2, dur=0.4, persist=True))
-    hero(56, 0, y + 60, 0.7, rot=0.4)
-    y = 114000
-    add(FitCard(0, y, 3200, 1500, S(57) + 0.15, title="CLOTHING BRAND", lines=["DAY ONE"], rgb=DARK, text_rgb=WHITE,
-             accent=GOLD, title_size=330, body_size=150))
-    hero(57, 0, y, 0.95, rot=-0.6)
-    for k, (dx, dy) in enumerate([(-2600, 2600), (-900, 3300), (900, 3300), (2600, 2600)]):
-        add(Route((0, y + 800), (dx, y + dy), t_in=T2(58) + k * 0.12, dur=0.8, bend=0.18 if dx < 0 else -0.18, width=20, rgb=GOLD))
-    add(DotField([(-3000 + (k * 997) % 6000, y + 2400 + (k * 613) % 1700) for k in range(40)], S(58) + 0.4, T2(58) + 1.2, rgb=GOLD, r=50))
-    hero(58, 0, y + 1500, 0.55, strength=0.3)
+    y = 112600                                                       # كلمت صديقي فارس واتفقنا -> a call, then a handshake
+    add(StringLine((0, y - 3300), (-1300, y - 900), t_in=S(55) + 0.1, dur=1.0, persist=True))
+    hero(55, -700, y - 2100, 0.75)
+    sk(-1450, y, I.phonecall(S(56) + 0.05), size=1300)
+    sk(850, y, I.handshake(T2(56) - 0.25, ("FARES", "BANDER"), T2(56)), size=2000)
+    hero(56, -300, y, 0.8, rot=0.4)
+    y = 115800                                                       # كلوذينغ براند -> a shirt on a hanger
+    hanger = I.G(S(57) + 0.05, 0.4, [I.S(I.join(I.qd((-260, -230), (0, -330), (260, -230)), I.pl((0, -330), (0, -380)), I.arc(30, -400, 30, 90, -250)), I.GOLD, 14)])
+    sk(0, y, [hanger, I.G(S(57) + 0.2, 0.7, I.tee(0, 0, 700))], size=2200)
+    hero(57, 0, y, 1.0, rot=-0.6)
+    y = 118800                                                       # يغزو كل العالم -> a globe, arrows out from the Middle East
+    sk(0, y, I.globe(S(58) + 0.1, t_burst=T2(58)), size=2300)
+    hero(58, 0, y, 0.95, strength=0.5)
 
-    y = 119600
-    add(FitCard(0, y, 3000, 1500, S(59) + 0.05, title="THE PIECES", lines=["IF YOU SEE THEM, IT WAS US"], rgb=(241, 233, 216),
-             accent=GOLD_D, title_size=320, body_size=140, rot=1.2))
-    hero(59, 0, y, 0.95, rot=0.6)
-    hero(60, 0, y + 150, 1.05, rot=-0.5)
-    y = 123400
-    add(BigText("DEADLINE", 0, y + 300, 700, S(61) + 0.2, rgb=WHITE))
+    y = 121800                                                       # ناس لابسة هذه القطع -> people wearing the pieces
+    sk(0, y, I.wearers(S(59) + 0.05), size=2300)
+    hero(59, 0, y, 1.0, rot=0.6)
+    hero(60, 0, y + 100, 1.05, rot=-0.5)
+    y = 124800                                                       # التحدي الأكبر -> a mountain, the climb to the flag
+    sk(0, y, I.mountain(S(61) + 0.05, T2(62)), size=2300)
     film.cue("clock", S(61), 0.35, dur=round(E(62) - S(61), 2))
-    hero(61, 0, y, 0.95, strength=0.7)
-    hero(62, 0, y + 900, 0.8, rot=0.5)
-    y = 127000
-    add(Counter(0, y + 700, 2100, 7, Wd(63, "سبعة") - 0.1, dur=0.6, caption="DAYS", rgb=GOLD))
-    add(Chalk(-900, y + 1500, [T2(63) + k * 0.1 for k in range(7)], height=460, gap=300, rgb=CREAM, width=34))
-    hero(63, 0, y + 300, 0.9, rot=-0.4)
+    hero(61, 0, y, 1.0, strength=0.7)
+    hero(62, 0, y - 150, 1.0, rot=0.5)
+    y = 128200                                                       # سبعة أيام -> 7, and a week ticked off
+    add(Counter(0, y + 500, 1500, 7, Wd(63, "سبعة") - 0.1, dur=0.6, rgb=GOLD))
+    sk(0, y + 1100, I.week(S(63) + 0.1, [T2(63) + k * 0.12 for k in range(7)]), size=2400, sound=None)
+    film.cue("tick", T2(63), 0.4)
+    hero(63, 0, y + 300, 0.95, rot=-0.4)
 
     # ================================================================ 6 LESSON
-    y = 132400
-    add(BigText("THE LESSON", 0, y + 300, 820, S(64) + 0.2, bar=GOLD, bar_h=0.4))
-    hero(64, 0, y, 0.95)
-    y = 136000
-    add(BigText("BURN THE SHIPS", 0, y + 300, 640, S(65) + 0.1, rgb=WHITE, bar=RED, bar_h=0.92, type_on=max(0.3, Wd(65, "تحرق") - S(65) - 0.1)))
+    y = 132000                                                       # النصايح اللي تغير حياتك -> a bulb switches on
+    sk(0, y, I.lightbulb(S(64) + 0.05, Wd(64, "تغير")), size=2100)
+    hero(64, 0, y, 1.0)
+    y = 135400                                                       # تحرق السفن اللي جابتك للجزيرة -> ships burning off an island
+    sk(0, y, I.ships(S(65) + 0.05, Wd(65, "تحرق")), size=2500)
     film.cue("impact", Wd(65, "تحرق"), 0.6)
-    add(DotField([(-2200 + (k * 701) % 4400, y + 700 + (k * 337) % 1400) for k in range(36)], T2(65), T2(65) + 1.2,
-                 rgb=(236, 120, 40), r=34))
+    add(DotField([(-1300 + (k * 701) % 1600, y - 1000 + (k * 337) % 800) for k in range(24)], Wd(65, "تحرق") + 0.2, T2(65) + 1.0,
+                 rgb=(236, 120, 40), r=26))
     hero(65, 0, y, 0.95, rot=0.8)
-    y = 139800
-    add(PenMark("arrow", 0, y, 2600, 500, t_in=S(66) + 0.2, dur=0.6, width=34, rot=180, rgb=CREAM))
-    add(PenMark("strike", 0, y - 200, 3000, 600, t_in=Wd(66, "وتنسحب") - 0.1, dur=0.25, width=46, rgb=RED))
-    hero(66, 0, y, 1.0, rot=-0.6)
-    y = 143200
-    add(Stamp("WIN", 0, y, size=820, rot=-6, t_in=Wd(67, "يفوزوا") - 0.05, rgb=GOLD_D))
+    y = 139000                                                       # ما تناظر ورا وتنسحب -> he looks back; the way back is crossed out
+    sk(0, y, I.look_back(S(66) + 0.05), size=2300)
+    add(PenMark("arrow", -300, y - 1150, 1800, 380, t_in=S(66) + 0.6, dur=0.6, width=30, rot=180, rgb=CREAM))
+    add(PenMark("strike", -300, y - 1250, 2100, 500, t_in=Wd(66, "وتنسحب") - 0.1, dur=0.25, width=44, rgb=RED))
+    hero(66, 0, y - 250, 0.95, rot=-0.6)
+    y = 142600                                                       # يفوزوا -> on the podium, arms up
+    sk(0, y, I.victory(S(67) + 0.1), size=2300)
+    add(Stamp("WIN", 1000, y - 900, size=520, rot=-8, t_in=Wd(67, "يفوزوا") - 0.05, rgb=GOLD_D))
     hero(67, 0, y, 1.0, rot=0.6)
-    hero(68, 0, y + 100, 1.15, rot=-0.3)
+    hero(68, 0, y - 100, 1.05, rot=-0.3)
 
-    y = 147000
-    add(FitCard(0, y, 2900, 1100, S(69) + 0.05, title="THE BEST TIME TO MOVE", rgb=DARK, text_rgb=WHITE, accent=GOLD, title_size=250))
+    y = 146200                                                       # أفضل وقت -> a clock
+    sk(0, y, I.clock(S(69) + 0.05, E(69), fast=2.0), size=1800)
     film.cue("clock", S(69), 0.35, dur=round(E(69) - S(69), 2))
     hero(69, 0, y, 1.0)
-    for k, (i, title) in enumerate([(70, "THE NEXT JOB"), (71, "THE PROJECT"), (72, "THE CONVERSATION")]):
-        add(FitCard(0, y + 1700 + k * 1350, 2900, 1050, S(i) + 0.05, title=title, rgb=(236, 228, 210), accent=GOLD_D,
-                 title_size=270, rot=(-1.2, 1.0, -0.8)[k]))
-        hero(i, 0, y + 1700 + k * 1350, 1.0, rot=(-0.6, 0.6, -0.4)[k])
+    for k, (i, art) in enumerate([(70, I.briefcase), (71, I.shop_open), (72, I.talk)]):   # الوظيفة / المشروع / أبو البنت
+        yy = y + 2700 * (k + 1)
+        sk(0, yy, art(S(i) + 0.05), size=2100)
+        hero(i, 0, yy, 1.0, rot=(-0.6, 0.6, -0.4)[k])
+    y2 = y + 2700 * 4                                                # مو مستقرة -> a stack of blocks wobbling
+    sk(0, y2, I.tower(S(73) + 0.05, Wd(73, "تمام") - 0.1), size=2100)
     film.shake(Wd(73, "تمام"), 22, 0.4)
     film.shake(T2(73) + 0.3, 26, 0.45)
-    hero(73, 0, y + 3000, 0.5, strength=0.3, radius=4000, until=T2(74) - 0.1)
+    hero(73, 0, y2, 1.0, strength=0.5, until=T2(74) - 0.1)
 
-    y = 155200
+    y = 160600
     add(BigText("NOW", 0, y + 700, 2000, T2(74) + 0.25, rgb=WHITE, bar=GOLD, bar_h=0.42, hit=0.6))
     hero(74, 0, y, 0.95, rot=0.6, at=T2(74) + 0.45)
-    add(Route((0, y + 1300), (0, y + 3900), t_in=S(75) + 0.1, dur=1.0, bend=0.2, width=34, rgb=GOLD))
-    hero(75, 0, y + 2600, 0.8)
-    y = 160800
-    add(DotField([(-2600 + (k * 811) % 5200, y - 600 + (k * 523) % 1600) for k in range(48)], T2(76) - 0.1, T2(76) + 1.0,
-                 rgb=CREAM, r=44))
-    hero(76, 0, y, 0.6, strength=0.3)
+    sk(0, y + 3000, I.footprints(S(75) + 0.05, E(75) - 0.2), size=2200, sound="tick")    # تتحرك -> footsteps forward
+    hero(75, 0, y + 3000, 1.0)
+    y = 166800                                                       # يتغير كل شيء -> a door opens onto light
+    sk(0, y, I.door_light(S(76) + 0.05, T2(76) - 0.1), size=2200)
+    hero(76, 0, y, 1.0, strength=0.4)
 
-    y = 164600
-    add(FitCard(0, y, 3100, 1500, S(77) + 0.05, title="THE BRAND", lines=["BUILT TO BREAK THE WORLD"], rgb=DARK, text_rgb=WHITE,
-             accent=GOLD, title_size=320, body_size=150))
-    hero(77, 0, y, 0.95, rot=-0.4)
-    add(DotField([(-3000 + (k * 997) % 6000, y + 1300 + (k * 431) % 1600) for k in range(56)], T2(78), T2(78) + 1.2, rgb=GOLD, r=48))
+    y = 170200                                                       # مؤمن إن البراند -> the shirt, a heart drawn round it
+    sk(0, y, [I.G(S(77) + 0.05, 0.7, I.tee(0, 30, 600)), I.G(Wd(77, "مؤمن"), 0.6, [I.S(I.heart(0, -10, 380), I.RED, 16)])], size=2200)
+    hero(77, 0, y, 1.0, rot=-0.4)
+    y = 173400                                                       # يكسر كل العالم -> the globe cracks
+    sk(0, y, I.globe(S(78) + 0.05, t_crack=Wd(78, "يكسر")), size=2300)
+    film.cue("impact", Wd(78, "يكسر"), 0.5)
     film.cue("riser", T2(79) - 1.2, 0.45, dur=1.2)
-    hero(78, 0, y + 1500, 0.6, strength=0.35, until=T2(79) - 0.5)
+    hero(78, 0, y, 0.95, strength=0.45, until=T2(79) - 0.5)
 
-    y = 169800
+    y = 177000
     add(BigText("THE HEIST", 0, y + 500, 950, T2(79) + 0.05, rgb=GOLD, hit=0.8))
     film.cue("boom", T2(79) + 0.05, 0.55)
     hero(79, 0, y, 0.9, rot=0.3, strength=0.75, at=T2(79) - 0.05)
-    add(FitCard(0, y + 2200, 2700, 900, S(80) + 0.05, title="SHARE  ·  FOLLOW", rgb=(236, 228, 210), accent=GOLD_D, title_size=300))
-    hero(80, 0, y + 2200, 1.0)
-    hero(81, 0, y + 1000, 0.75, until=E(81) - 2.2, strength=0.4, drift=(0, 0, 1.0))
-    film.cam(dur, 0, y + 1100 + HERO_OFF / 0.4, 0.4, 0.0)            # final pull-back over THE HEIST
-    film.focus(dur, 0, y + 1100, 6000, 0.15)
+    sk(0, y + 2700, I.share_phone(S(80) + 0.05), size=2000, t_out=E(80) - 0.3)          # تشارك المقطع وتتابعنا -> share + follow on the phone
+    hero(80, 0, y + 2700, 1.0)
+    hero(81, 0, y + 1200, 0.75, until=E(81) - 2.2, strength=0.4, drift=(0, 0, 1.0))
+    film.cam(dur, 0, y + 1300 + HERO_OFF / 0.4, 0.4, 0.0)            # final pull-back over THE HEIST
+    film.focus(dur, 0, y + 1300, 6000, 0.15)
     return film
