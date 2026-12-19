@@ -1,0 +1,9 @@
+remotion/node_modules/
+remotion/public/fonts/
+remotion/out/
+out/
+*.mp4
+*.mov
+*.webm
+*.wav
+__pycache__/

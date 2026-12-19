@@ -1,0 +1,3 @@
+{"name":"vas-motion","private":true,"type":"module","scripts":{"studio":"remotion studio","render":"remotion render"},
+"dependencies":{"remotion":"4.0.550","@remotion/cli":"4.0.550","@remotion/renderer":"4.0.550","@remotion/bundler":"4.0.550","@remotion/google-fonts":"4.0.550","@remotion/lottie":"4.0.550","@remotion/transitions":"4.0.550","@remotion/media-utils":"4.0.550","lottie-web":"^5.12.2","react":"19.0.0","react-dom":"19.0.0"},
+"devDependencies":{"typescript":"^5.6.0","@types/react":"19.0.0"}}
