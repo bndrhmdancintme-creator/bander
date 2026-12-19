@@ -12,7 +12,7 @@ log "system packages (ffmpeg, cairo/pango for manim, sox, espeak-ng, build tools
 if command -v apt-get >/dev/null; then
   SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
   $SUDO apt-get update -qq
-  $SUDO apt-get install -y -qq ffmpeg libcairo2-dev libpango1.0-dev pkg-config sox espeak-ng cmake build-essential git curl >/dev/null
+  $SUDO apt-get install -y -qq ffmpeg imagemagick libcairo2-dev libpango1.0-dev pkg-config sox espeak-ng cmake build-essential git curl >/dev/null
 fi
 
 log "python venv + libraries"
@@ -22,7 +22,7 @@ export PATH="$HOME/.local/bin:$PATH"
 VIRTUAL_ENV="$VAS_HOME/.venv" uv pip install -q -p "$VAS_HOME/.venv/bin/python" \
   auto-editor "scenedetect[opencv-headless]" moviepy opencv-contrib-python-headless faster-whisper \
   librosa pydub soundfile pyloudnorm arabic-reshaper python-bidi pillow numpy scipy scikit-learn \
-  scikit-image matplotlib imagehash colour-science pysubs2 yt-dlp ffmpeg-python manim
+  scikit-image matplotlib imagehash colour-science pysubs2 yt-dlp ffmpeg-python manim "rembg[cpu]"
 # Demucs needs PyTorch; the CPU wheel index (download.pytorch.org) must be reachable.
 if [ "${VAS_DEMUCS:-1}" = 1 ]; then
   VIRTUAL_ENV="$VAS_HOME/.venv" uv pip install -q -p "$VAS_HOME/.venv/bin/python" --index-strategy unsafe-best-match \
@@ -61,7 +61,7 @@ log "remotion"
 ln -sfn "$REPO/scripts" "$VAS_HOME/scripts"; ln -sfn "$REPO/remotion" "$VAS_HOME/remotion"
 cat > "$VAS_HOME/activate" <<EOT
 # source ~/video-ai-stack/activate
-export EDITATLAS_TELEMETRY=0 VAS_HOME="$VAS_HOME" HF_HOME="$VAS_HOME/models/hf" TORCH_HOME="$VAS_HOME/models/torch" PYTHONWARNINGS=ignore
+export EDITATLAS_TELEMETRY=0 VAS_HOME="$VAS_HOME" HF_HOME="$VAS_HOME/models/hf" TORCH_HOME="$VAS_HOME/models/torch" U2NET_HOME="$VAS_HOME/models/u2net" PYTHONWARNINGS=ignore
 source "$VAS_HOME/.venv/bin/activate"
 export PATH="$VAS_HOME/scripts:$VAS_HOME/whisper.cpp/build/bin:\$PATH"
 EOT
