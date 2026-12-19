@@ -1,0 +1,542 @@
+[
+ {
+  "sfx": "sub_boom",
+  "t": 0.0,
+  "on": "Line 1 entry",
+  "beat": "مهما كانت النصائح في هذا الفيديو",
+  "placed": 0.06
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 4.134,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "تطبقها",
+  "placed": 4.284,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "sub_boom",
+  "t": 7.597,
+  "on": "Line 1 entry",
+  "beat": "من لما انخرجت",
+  "placed": 7.657
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 9.018,
+  "on": "beat change",
+  "beat": "كنت أحتاج أحد",
+  "placed": "8.618-9.068"
+ },
+ {
+  "sfx": "riser",
+  "t": 13.281,
+  "on": "lands on Line 2",
+  "beat": "بالنسبة لي",
+  "placed": "11.981-13.281"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 14.862,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "للصفر المادي",
+  "placed": 15.012,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 15.823,
+  "on": "beat change",
+  "beat": "وهذا الشيء خليني أرجع",
+  "placed": "15.423-15.873"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 18.384,
+  "on": "beat change",
+  "beat": "بكل ما تعنيه الكلمة",
+  "placed": "17.984-18.434"
+ },
+ {
+  "sfx": "riser",
+  "t": 23.386,
+  "on": "lands on Line 2",
+  "beat": "بمتوسط في اليوم 12 ساعة",
+  "placed": "22.086-23.386"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 25.547,
+  "on": "beat change",
+  "beat": "حاول أشتغل فيها على نفسي",
+  "placed": "25.147-25.597"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 28.768,
+  "on": "beat change",
+  "beat": "وأشوف الجانب الثاني",
+  "placed": "28.368-28.818"
+ },
+ {
+  "sfx": "riser",
+  "t": 32.45,
+  "on": "lands on Line 2",
+  "beat": "من هذا الحدث",
+  "placed": "31.150-32.450"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 34.651,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "وكالة تسويق",
+  "placed": 34.801,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "sub_boom",
+  "t": 35.731,
+  "on": "Line 1 entry",
+  "beat": "ومن قبل لا أحس بنفسي",
+  "placed": 35.791
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 39.577,
+  "on": "beat change",
+  "beat": "ولقيت العميل الثاني",
+  "placed": "39.177-39.627"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 41.66,
+  "on": "beat change",
+  "beat": "ولقيتهم فجأة",
+  "placed": "41.260-41.710"
+ },
+ {
+  "sfx": "riser",
+  "t": 44.644,
+  "on": "lands on Line 2",
+  "beat": "أنه في ذيك اللحظة",
+  "placed": "43.344-44.644"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 48.089,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "في حياتي",
+  "placed": 48.239,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 51.394,
+  "on": "beat change",
+  "beat": "ولكن كان عندي هدف أني",
+  "placed": "50.994-51.444"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 54.537,
+  "on": "beat change",
+  "beat": "وأوصل فيها",
+  "placed": "54.137-54.587"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 56.42,
+  "on": "beat change",
+  "beat": "أبغى أفتح حساب فيه",
+  "placed": "56.020-56.470"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 59.263,
+  "on": "beat change",
+  "beat": "ولكني من قبل",
+  "placed": "58.863-59.313"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 62.947,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "بدأت تنهار",
+  "placed": 63.097,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "riser",
+  "t": 65.209,
+  "on": "lands on Line 2",
+  "beat": "عميل وراء الثاني",
+  "placed": "63.909-65.209"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 66.21,
+  "on": "beat change",
+  "beat": "عميل وراء الثاني",
+  "placed": "65.810-66.260"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 70.094,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "حكمة بندر",
+  "placed": 70.244,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "sub_boom",
+  "t": 70.875,
+  "on": "Line 1 entry",
+  "beat": "فأول ما فتحت حكمة بندر",
+  "placed": 70.935
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 75.756,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "في سبوع",
+  "placed": 75.906,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "riser",
+  "t": 77.696,
+  "on": "lands on Line 2",
+  "beat": "أخذ أصعب قرار في حياتي",
+  "placed": "76.396-77.696"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 79.576,
+  "on": "beat change",
+  "beat": "أنه كنت أقول يا بندر",
+  "placed": "79.176-79.626"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 81.737,
+  "on": "beat change",
+  "beat": "أنك بعد ما تكبر الوكالة",
+  "placed": "81.337-81.787"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 85.257,
+  "on": "beat change",
+  "beat": "ولكن الحين فتحت حساب حكمة بندر",
+  "placed": "84.857-85.307"
+ },
+ {
+  "sfx": "riser",
+  "t": 89.998,
+  "on": "lands on Line 2",
+  "beat": "رح أقطع كل شي ممكن يشتتني",
+  "placed": "88.698-89.998"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 91.959,
+  "on": "beat change",
+  "beat": "من أني أنا أكبر",
+  "placed": "91.559-92.009"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 94.199,
+  "on": "beat change",
+  "beat": "فأول شي قمت رح سويته",
+  "placed": "93.799-94.249"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 97.46,
+  "on": "beat change",
+  "beat": "اللي أنا جالس أتعامل معهم",
+  "placed": "97.060-97.510"
+ },
+ {
+  "sfx": "sub_boom",
+  "t": 100.1,
+  "on": "Line 1 entry",
+  "beat": "ومو هذا بس",
+  "placed": 100.16
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 104.042,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "عشان أقدر أكبر حكمة بندر",
+  "placed": 104.192,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 105.963,
+  "on": "beat change",
+  "beat": "وفعلاً سويت هذا",
+  "placed": "105.563-106.013"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 108.744,
+  "on": "beat change",
+  "beat": "الالتزامات موجودة",
+  "placed": "108.344-108.794"
+ },
+ {
+  "sfx": "riser",
+  "t": 113.747,
+  "on": "lands on Line 2",
+  "beat": "بتحركني في هذه الدنيا",
+  "placed": "112.447-113.747"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 116.008,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "الإيمان",
+  "placed": 116.158,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "riser",
+  "t": 120.87,
+  "on": "lands on Line 2",
+  "beat": "اترشحت لي جائزة",
+  "placed": "119.570-120.870"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 123.151,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "في العالم",
+  "placed": 123.301,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 127.093,
+  "on": "beat change",
+  "beat": "وكانت من ثلاث عروض",
+  "placed": "126.693-127.143"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 131.275,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "170 الف متابع",
+  "placed": 131.425,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "sub_boom",
+  "t": 133.416,
+  "on": "Line 1 entry",
+  "beat": "ولكن كان عندي رؤية",
+  "placed": 133.476
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 135.937,
+  "on": "beat change",
+  "beat": "يقبل بيصير مليون",
+  "placed": "135.537-135.987"
+ },
+ {
+  "sfx": "riser",
+  "t": 140.838,
+  "on": "lands on Line 2",
+  "beat": "وش لو كان احساسي فعليا صح",
+  "placed": "139.538-140.838"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 143.119,
+  "on": "beat change",
+  "beat": "إنو انا مو لازم استنى",
+  "placed": "142.719-143.169"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 145.86,
+  "on": "beat change",
+  "beat": "عشان افتح براند",
+  "placed": "145.460-145.910"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 148.161,
+  "on": "beat change",
+  "beat": "كلمت صديقي فارس",
+  "placed": "147.761-148.211"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 153.542,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "بل رح يغزو كل العالم",
+  "placed": 153.692,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 155.963,
+  "on": "beat change",
+  "beat": "ولو شفت ناس لابسة",
+  "placed": "155.563-156.013"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 158.184,
+  "on": "beat change",
+  "beat": "فيعرف انه نحنا الاشخاص",
+  "placed": "157.784-158.234"
+ },
+ {
+  "sfx": "riser",
+  "t": 162.665,
+  "on": "lands on Line 2",
+  "beat": "التحدي الاكبر",
+  "placed": "161.365-162.665"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 165.946,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "بسبعة ايام بس",
+  "placed": 166.096,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "sub_boom",
+  "t": 167.846,
+  "on": "Line 1 entry",
+  "beat": "والنصايح اللي",
+  "placed": 167.906
+ },
+ {
+  "sfx": "riser",
+  "t": 171.687,
+  "on": "lands on Line 2",
+  "beat": "لازم تحرق السفن",
+  "placed": "170.387-171.687"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 174.368,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "عشان ما يكون عندك الخيار",
+  "placed": 174.518,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 175.969,
+  "on": "beat change",
+  "beat": "أنك تناظر ورا",
+  "placed": "175.569-176.019"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 177.649,
+  "on": "beat change",
+  "beat": "والأشخاص اللي يتعامل بهذه الطريقة",
+  "placed": "177.249-177.699"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 181.431,
+  "on": "beat change",
+  "beat": "بإذن الله",
+  "placed": "181.031-181.481"
+ },
+ {
+  "sfx": "riser",
+  "t": 184.392,
+  "on": "lands on Line 2",
+  "beat": "أنت ممكن تتحرك فيه",
+  "placed": "183.092-184.392"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 185.773,
+  "on": "beat change",
+  "beat": "وتدور على الوظيفة الثانية",
+  "placed": "185.373-185.823"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 187.994,
+  "on": "beat change",
+  "beat": "وتفتح المشروع",
+  "placed": "187.594-188.044"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 189.854,
+  "on": "beat change",
+  "beat": "وتكلم أبو البنت",
+  "placed": "189.454-189.904"
+ },
+ {
+  "sfx": "riser",
+  "t": 194.356,
+  "on": "lands on Line 2",
+  "beat": "لما أن حياتك تكون مو مستقرة",
+  "placed": "193.056-194.356"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 196.417,
+  "on": "beat change",
+  "beat": "لأنه معهم رح يكون فيه",
+  "placed": "196.017-196.467"
+ },
+ {
+  "sfx": "riser",
+  "t": 200.979,
+  "on": "lands on Line 2",
+  "beat": "من هذا المنطلق",
+  "placed": "199.679-200.979"
+ },
+ {
+  "sfx": "metal_whoosh",
+  "t": 203.72,
+  "on": "Line 2 light sweep (peak)",
+  "beat": "كل شي بالنسبالك",
+  "placed": 203.87,
+  "note": "whoosh peak at mid-sweep"
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 205.324,
+  "on": "beat change",
+  "beat": "فأنا مؤمن أن البراند",
+  "placed": "204.924-205.374"
+ },
+ {
+  "sfx": "climax_drone_swell",
+  "t": 208.871,
+  "on": "Line 1 entry (anchor hold)",
+  "beat": "رح يكسر كل العالم",
+  "placed": 208.871
+ },
+ {
+  "sfx": "texture_swell",
+  "t": 212.017,
+  "on": "beat change",
+  "beat": "فلا تنسى تشارك المقطع",
+  "placed": "211.617-212.067"
+ },
+ {
+  "sfx": "climax_drone_swell",
+  "t": 214.002,
+  "on": "Line 1 entry (anchor hold)",
+  "beat": "أني رح أشارك لأنه قد غيرت حياتي",
+  "placed": 214.002
+ }
+]

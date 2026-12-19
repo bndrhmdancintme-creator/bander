@@ -3,11 +3,12 @@
 usage: python3 test1218_15s.py beats.json font.ttf frames  > raw_rgba    (stream RGBA @30fps)
        python3 test1218_15s.py beats.json font.ttf cues                   (print SFX cue list as JSON)
 """
-import sys, json
+import sys, json, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H, FPS, DUR = 1080, 1920, 30, 15.0
+W, H, FPS = 1080, 1920, 30
+DUR = float(os.environ.get("DUR", "15.0"))
 CY = int(H * 0.645)          # upper-middle / chest band, under the chin, above the hands
 MAXW = 940
 GOLD = np.array([229, 169, 59.]) / 255
