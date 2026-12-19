@@ -54,3 +54,9 @@ camera whooshes cut down to 39 quieter ones so they don't step on the 1218 hits.
 
 ## Still deliberate
 - Beats 5 ("alone") and 43 (before "الإيمان") are near-darkness on purpose, and whips are motion-blurred.
+
+## Drawing revision pass (literal Arabic-to-drawing)
+- 65 of 81 beats redrawn as literal line drawings of the line's focal noun/verb (illus.py). Examples: تحرق السفن → two ships burning off an island; السجن → cell bars, door open, he walks out; النهر → a river with the far bank lit; الإيمان → a candle lit on the word; هدف → a target hit on the word.
+- Kept unchanged: hook beats 1–3, NOW, THE HEIST, transitions, and the name/number beats that were already literal. Full table: `out/drawing_revision_log.md`. Contact sheet: `out/drawings_contact.png`.
+- Safe zone: tools/safezone.py checks every drawing against the camera on every beat. All stay above the 0.51 text band while framed; beat 40's tear touches 0.53 only during the whip to beat 41.
+- Final file: h264 1080x1920 30 fps, AAC, 219.033 s (`1218_final_no_voice_1080p_9mbps.mp4`, 254 MB). Voice still not mixed in (no voice file in this session); audio, typography and SFX design unchanged.
