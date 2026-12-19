@@ -1,0 +1,22 @@
+{
+ "PRISON": {
+  "w": 972,
+  "h": 960,
+  "kind": "photo"
+ },
+ "HOOK": {
+  "w": 972,
+  "h": 960,
+  "kind": "photo"
+ },
+ "WIDE": {
+  "w": 1080,
+  "h": 1248,
+  "kind": "photo"
+ },
+ "ZERO": {
+  "w": 972,
+  "h": 960,
+  "kind": "photo"
+ }
+}

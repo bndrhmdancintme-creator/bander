@@ -1,0 +1,47 @@
+{
+ "total_duration": 16.5,
+ "segments": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.29,
+   "vo": "hook"
+  },
+  {
+   "id": 2,
+   "start": 3.29,
+   "end": 4.63,
+   "vo": "twist"
+  },
+  {
+   "id": 3,
+   "start": 4.63,
+   "end": 7.6,
+   "vo": "identity"
+  },
+  {
+   "id": 4,
+   "start": 7.6,
+   "end": 9.02,
+   "vo": "prison"
+  },
+  {
+   "id": 5,
+   "start": 9.02,
+   "end": 11.2,
+   "vo": "pat"
+  },
+  {
+   "id": 6,
+   "start": 11.2,
+   "end": 14.1,
+   "vo": "worse"
+  },
+  {
+   "id": 7,
+   "start": 14.1,
+   "end": 15.82,
+   "vo": "zero"
+  }
+ ]
+}

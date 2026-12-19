@@ -1,0 +1,49 @@
+{
+ "grade": "natural",
+ "photos": [
+  {
+   "id": "PRISON",
+   "file": "a_prison.png",
+   "kind": "photo",
+   "crop": [
+    0.05,
+    0.12,
+    0.95,
+    0.62
+   ]
+  },
+  {
+   "id": "HOOK",
+   "file": "a_hook.png",
+   "kind": "photo",
+   "crop": [
+    0.05,
+    0.1,
+    0.95,
+    0.6
+   ]
+  },
+  {
+   "id": "WIDE",
+   "file": "a_wide.png",
+   "kind": "photo",
+   "crop": [
+    0.0,
+    0.1,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "id": "ZERO",
+   "file": "a_zero.png",
+   "kind": "photo",
+   "crop": [
+    0.05,
+    0.12,
+    0.95,
+    0.62
+   ]
+  }
+ ]
+}
