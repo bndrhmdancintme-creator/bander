@@ -1,0 +1,15 @@
+{
+  "name": "edit-squad",
+  "entry": "python3 .claude/skills/edit-squad/scripts/squad.py run <job.json>",
+  "order": [["agent-cutter"], ["agent-framer", "agent-colorist", "agent-sfx", "agent-sound-design"], ["agent-optimizer"]],
+  "stop_early": "exit code 0 from the runner means every gate passed: start no more agents",
+  "agents": {
+    "agent-cutter": {"writes": "job.d/cutter.json", "keys": ["language", "asr_model", "cut"], "skills": ["ffmpeg-skill", "edit-squad"], "gate": "words_kept"},
+    "agent-framer": {"writes": "job.d/framer.json", "keys": ["frame"], "skills": ["edit-squad", "ffmpeg-skill"], "gate": "framing"},
+    "agent-colorist": {"writes": "job.d/colorist.json", "keys": ["grade"], "skills": ["edit-squad", "ffmpeg-skill"], "gate": "color"},
+    "agent-sfx": {"writes": "job.d/sfx.json", "keys": ["sfx"], "skills": ["sfx", "procedural-sfx"], "gate": "sfx"},
+    "agent-sound-design": {"writes": "job.d/sound-design.json", "keys": ["wind", "voice", "music", "loudness"], "skills": ["edit-squad", "ffmpeg-skill"], "gate": "loudness"},
+    "agent-optimizer": {"writes": null, "keys": [], "skills": ["edit-squad"], "gate": null}
+  },
+  "locks": {"voice_generation": false, "face_or_body_generation": false, "burned_captions_by_default": false, "overwrite_sources": false}
+}
