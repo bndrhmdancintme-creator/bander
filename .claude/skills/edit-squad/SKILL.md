@@ -11,7 +11,7 @@ One job file in, one finished video out. Rendering uses no LLM calls; agents onl
 
 ## Run
 
-1. Setup, once per container: `bash $S/setup.sh`. The first transcription downloads the speech model (1.6 GB for `turbo`).
+1. Setup, once per container: `bash $S/prewarm.sh` (tools and the 1.6 GB `turbo` speech model; instant when already cached). Use `setup.sh` alone if you will not transcribe.
 2. `python3 $S/squad.py init FOOTAGE -o projects/NAME/job.json`, then the draft: `python3 $S/squad.py run projects/NAME/job.json`.
 3. **Exit 0: every gate passed. Stop unless the user wants something the draft lacks.** Exit 2: a gate failed; start only the agent that owns it. Exit 1: error.
 4. Otherwise start `agent-cutter` if the cut needs work and re-run. With the cut locked, start only the needed ones of `agent-framer`, `agent-colorist`, `agent-sfx`, `agent-sound-design` in parallel. Each writes only `job.d/<name>.json`; the runner refuses keys an agent does not own.
